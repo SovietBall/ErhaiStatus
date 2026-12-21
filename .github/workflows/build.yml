@@ -10,8 +10,8 @@ on:
 permissions:
   contents: read
 env:
-  RCODESIGN_URL: https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-macos-universal.tar.gz
-  RCODESIGN_SHA256: d98372d5524226ccf9dc0eda03d4e4f5826182dabb2fc3f2bd303ed9113a748d
+  SIGNER_URL: https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-macos-universal.tar.gz
+  SIGNER_SHA256: d98372d5524226ccf9dc0eda03d4e4f5826182dabb2fc3f2bd303ed9113a748d
 jobs:
   build:
     runs-on: macos-15
@@ -25,8 +25,8 @@ jobs:
       - name: Find the tools
         run: |
           mkdir -p build/tools
-          curl -fsSL -o build/tools/rcodesign.tar.gz "$RCODESIGN_URL"
-          echo "$RCODESIGN_SHA256  build/tools/rcodesign.tar.gz" | shasum -a 256 -c -
+          curl -fsSL -o build/tools/rcodesign.tar.gz "$SIGNER_URL"
+          echo "$SIGNER_SHA256  build/tools/rcodesign.tar.gz" | shasum -a 256 -c -
           tar -xzf build/tools/rcodesign.tar.gz -C build/tools --strip-components 1 '*/rcodesign'
           {
             echo "SDK=$(xcrun --sdk macosx --show-sdk-path)"
