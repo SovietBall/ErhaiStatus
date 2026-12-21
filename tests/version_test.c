@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: BSD-2-Clause-Patent */
-/* Host unit tests for userland/menubar/ErhaiVersion.h. */
+/* Host unit tests for src/ErhaiVersion.h. */
 #include "ErhaiVersion.h"
 #include <assert.h>
 #include <stdio.h>

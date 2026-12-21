@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-2-Clause-Patent
-"""Draw the ErhaiStatus app icon and write AppIcon.icns beside this script.
+"""Draw the ErhaiStatus app icon and write resources/AppIcon.icns.
 
 The icon follows the macOS app icon grid (a 824-point rounded square on a 1024-point canvas, with its drop shadow): a
 gauge on a dark slate ground. AppIcon.icns is committed; run this (it needs Pillow) only to change the icon.
@@ -84,4 +84,4 @@ def icns(image):
 
 
 if __name__ == '__main__':
-    (Path(__file__).resolve().parent / 'AppIcon.icns').write_bytes(icns(draw()))
+    (Path(__file__).resolve().parents[1] / 'resources/AppIcon.icns').write_bytes(icns(draw()))

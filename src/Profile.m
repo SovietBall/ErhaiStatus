@@ -229,8 +229,7 @@ typedef NS_ENUM(uint8_t, ErhaiSourceKind) {
     NSDictionary<NSString *, ErhaiSource *> *_sources;
 }
 
-// -ProfilePath alone when given, so a profile can be tried, or the generic path taken with /dev/null. An image stages
-// its profile at the second path (tools/build-support/desktop.py).
+// -ProfilePath alone when given, so a profile can be tried, or the generic path taken with /dev/null.
 static NSArray<NSString *> *profileCandidates(void) {
     NSString *argument = [[NSUserDefaults standardUserDefaults] stringForKey:@"ProfilePath"];
     if (argument) return @[argument.stringByExpandingTildeInPath];

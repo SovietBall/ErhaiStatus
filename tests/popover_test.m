@@ -14,7 +14,7 @@ static ErhaiPrefStore *store(BOOL expanded, BOOL compute) {
     }];
 }
 
-// The panel as the profile given with -ProfilePath configures it, with the tablet's facts in place of this Mac's.
+// The panel as the profile given with -ProfilePath configures it, with that device's facts in place of this Mac's.
 static ErhaiPanelModel *model(ErhaiProfile *profile, ErhaiPrefStore *prefs) {
     ErhaiMetricsCollector *metrics = [[ErhaiMetricsCollector alloc] initWithProfile:profile];
     ErhaiPanelModel *m = [ErhaiPanelModel modelWithProfile:profile metrics:metrics
@@ -180,7 +180,7 @@ static void testLayout(ErhaiProfile *profile) {
 int main(void) {
     @autoreleasepool {
         [NSApplication sharedApplication];
-        // Run with -ProfilePath naming the tablet's profile and the localizations beside the binary.
+        // Run with -ProfilePath naming a profile with a boot switch and controls, and the localizations beside the binary.
         assert(![NSLocalizedString(@"panel.cpu.title", nil) isEqualToString:@"panel.cpu.title"]);
         ErhaiProfile *profile = [ErhaiProfile load];
         assert(profile.bootSwitch && profile.controls.count > 0);

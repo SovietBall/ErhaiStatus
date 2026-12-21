@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: BSD-2-Clause-Patent */
-/* Host unit tests for userland/menubar/StatusFormat.h. */
+/* Host unit tests for src/StatusFormat.h. */
 #include "StatusFormat.h"
 #include <assert.h>
 #include <math.h>

@@ -4,12 +4,12 @@ from pathlib import Path
 import re
 import unittest
 
-MENU = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 KEY = re.compile(r'[a-z]+(\.[A-Za-z][A-Za-z0-9]*)+')
 
 
 def table(locale):
-    text = (MENU / f'{locale}.lproj/Localizable.strings').read_text()
+    text = (ROOT / f'resources/{locale}.lproj/Localizable.strings').read_text()
     entries = re.findall(r'^"([^"]+)"\s*=\s*"(.+)";$', text, re.MULTILINE)
     return entries, dict(entries)
 
@@ -27,7 +27,7 @@ class LocalizationTest(unittest.TestCase):
 
         # Any string literal shaped like a key in one of the tables' namespaces names a key.
         namespaces = {key.split('.')[0] for key in en}
-        literals = {literal for source in [*MENU.glob('*.m'), *MENU.glob('*.h')]
+        literals = {literal for source in [*ROOT.glob('src/*.[mh]')]
                     for literal in re.findall(r'@"([^"\\]*)"', source.read_text())}
         named = {literal for literal in literals if KEY.fullmatch(literal) and literal.split('.')[0] in namespaces}
         self.assertTrue(named)
