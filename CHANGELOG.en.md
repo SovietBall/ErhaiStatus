@@ -3,6 +3,14 @@
 
 [中文](CHANGELOG.md)
 
+## 1.0.1
+
+2026-12-21
+
+- In Dark Mode, the panel's cards could draw in light colors. Fixed.
+- The credits in About overflowed their box and were cut off. Fixed.
+- Snapshot mode (`-SnapshotPath`) renders at 2× with the panel's own background, corners and shadow; `-SnapshotAppearance light|dark` is new.
+
 ## 1.0.0
 
 2026-12-21
