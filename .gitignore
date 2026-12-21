@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+/build/
+__pycache__/
+*.pyc
+.DS_Store
