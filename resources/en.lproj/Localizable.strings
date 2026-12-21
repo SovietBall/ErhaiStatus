@@ -103,9 +103,7 @@
 
 "about.menu" = "About %@";
 "about.author" = "Author: %@";
-"about.license" = "License: BSD-2-Clause-Patent";
-"about.project" = "Project: ";
-"about.notices" = "Third-party notices: ";
+"about.license" = "BSD-2-Clause-Patent";
 
 "app.quit" = "Quit";
 
@@ -129,7 +127,6 @@
 "version.devCommit" = "Development · %@";
 "changelog.toolHint" = "To update, download the new version from the releases page.";
 "changelog.platformHint" = "To update, follow the upgrade guide.";
-"about.profile" = "Device profile";
 "about.noticesLink" = "Third-party notices";
 
 "update.to" = "Update to v%@";
@@ -158,5 +155,5 @@
 "switch.error.rejected" = "The device did not accept the boot request (0x%x).";
 "switch.error.restart" = "Could not ask macOS to restart (%d).";
 "login.errorTitle" = "Unable to Change Open at Login";
-"about.profile.device" = "Profile: %@ (from %@)";
-"about.profile.generic" = "Generic Mac defaults";
+"about.profile.device" = "Device profile: %@";
+"about.profile.generic" = "Device profile: generic Mac defaults";

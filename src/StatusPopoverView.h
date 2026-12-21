@@ -80,6 +80,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updatePlatformRelease:(ErhaiUpdateState)state latestVersion:(nullable NSString *)latestVersion;
 - (void)setToolUpdateAvailable:(BOOL)available;
 
+// The panel as a PNG at twice its size: on an opaque stand-in for the popover's material, which has no desktop to blend
+// with offscreen, with the popover's rounded corners and shadow and transparency around them.
+- (NSData *)snapshotPNG;
+
 @end
 
 NS_ASSUME_NONNULL_END

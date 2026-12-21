@@ -50,11 +50,16 @@ static NSFont *pillFont(void) { return textFont(10.5, NSFontWeightMedium); }
 static NSFont *captionFont(void) { return textFont(10.0, NSFontWeightRegular); }
 static NSFont *footerFont(void) { return digitFont(10.5, NSFontWeightRegular); }
 
+// Views in the popover's visual effect view draw in its vibrant appearances.
+static BOOL isDark(NSAppearance *appearance) {
+    NSAppearanceName match = [appearance bestMatchFromAppearancesWithNames:@[
+        NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSAppearanceNameVibrantLight, NSAppearanceNameVibrantDark]];
+    return [match isEqualToString:NSAppearanceNameDarkAqua] || [match isEqualToString:NSAppearanceNameVibrantDark];
+}
+
 static NSColor *dynamicColor(NSColor *light, NSColor *dark) {
     return [NSColor colorWithName:nil dynamicProvider:^NSColor *(NSAppearance *appearance) {
-        NSAppearanceName match = [appearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua,
-                                                                                  NSAppearanceNameDarkAqua]];
-        return [match isEqualToString:NSAppearanceNameDarkAqua] ? dark : light;
+        return isDark(appearance) ? dark : light;
     }];
 }
 
@@ -1672,6 +1677,63 @@ static NSTextField *addLabel(NSView *parent, NSFont *font, NSColor *color, NSTex
 
 - (void)updateControls {
     for (ErhaiControlButton *b in _controlButtons) [b refresh];
+}
+
+#pragma mark - Snapshot
+
+static NSBitmapImageRep *bitmap(NSSize size, CGFloat scale) {
+    NSBitmapImageRep *rep = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
+                                                                    pixelsWide:(NSInteger)(size.width * scale)
+                                                                    pixelsHigh:(NSInteger)(size.height * scale)
+                                                                 bitsPerSample:8
+                                                               samplesPerPixel:4
+                                                                      hasAlpha:YES
+                                                                      isPlanar:NO
+                                                                colorSpaceName:NSDeviceRGBColorSpace
+                                                                   bytesPerRow:0
+                                                                  bitsPerPixel:0];
+    rep.size = size;
+    return rep;
+}
+
+- (NSData *)snapshotPNG {
+    const CGFloat scale = 2.0, margin = 24.0, radius = 10.0;
+    NSSize size = self.view.frame.size;
+    // Vibrant text blends with what is behind it, and offscreen nothing is: draw in the plain appearance.
+    NSAppearance *appearance = [NSAppearance appearanceNamed:isDark(self.view.effectiveAppearance) ? NSAppearanceNameDarkAqua
+                                                                                                   : NSAppearanceNameAqua];
+    _container.appearance = appearance;
+    NSBitmapImageRep *content = bitmap(size, scale);
+    [_container cacheDisplayInRect:_container.bounds toBitmapImageRep:content];
+    _container.appearance = nil;
+    NSBitmapImageRep *out = bitmap(NSMakeSize(size.width + 2.0 * margin, size.height + 2.0 * margin), scale);
+    [NSGraphicsContext saveGraphicsState];
+    NSGraphicsContext.currentContext = [NSGraphicsContext graphicsContextWithBitmapImageRep:out];
+    [appearance performAsCurrentDrawingAppearance:^{
+        // The popover's material over a plain desktop, measured on screen.
+        NSColor *material = dynamicColor([NSColor colorWithWhite:0.965 alpha:1.0], [NSColor colorWithWhite:0.165 alpha:1.0]);
+        NSRect frame = NSMakeRect(margin, margin, size.width, size.height);
+        NSBezierPath *shape = [NSBezierPath bezierPathWithRoundedRect:frame xRadius:radius yRadius:radius];
+        NSShadow *shadow = [[NSShadow alloc] init];
+        shadow.shadowBlurRadius = 18.0;
+        shadow.shadowOffset = NSMakeSize(0.0, -4.0);
+        shadow.shadowColor = [[NSColor shadowColor] colorWithAlphaComponent:0.28];
+        [NSGraphicsContext saveGraphicsState];
+        [shadow set];
+        [material setFill];
+        [shape fill];
+        [NSGraphicsContext restoreGraphicsState];
+        [NSGraphicsContext saveGraphicsState];
+        [shape addClip];
+        [content drawInRect:frame fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1.0
+             respectFlipped:NO hints:nil];
+        [NSGraphicsContext restoreGraphicsState];
+        shape.lineWidth = 0.5;
+        [dynamicColor([NSColor colorWithWhite:0.0 alpha:0.12], [NSColor colorWithWhite:1.0 alpha:0.16]) setStroke];
+        [shape stroke];
+    }];
+    [NSGraphicsContext restoreGraphicsState];
+    return [out representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
 }
 
 - (void)setToolUpdateAvailable:(BOOL)available {

@@ -103,9 +103,7 @@
 
 "about.menu" = "关于 %@";
 "about.author" = "作者：%@";
-"about.license" = "许可：BSD-2-Clause-Patent";
-"about.project" = "项目：";
-"about.notices" = "第三方声明：";
+"about.license" = "BSD-2-Clause-Patent";
 
 "app.quit" = "退出";
 
@@ -129,7 +127,6 @@
 "version.devCommit" = "开发版 · %@";
 "changelog.toolHint" = "更新：从发布页下载新版本。";
 "changelog.platformHint" = "更新：按升级说明操作。";
-"about.profile" = "设备配置";
 "about.noticesLink" = "第三方声明";
 
 "update.to" = "更新到 v%@";
@@ -158,5 +155,5 @@
 "switch.error.rejected" = "设备没有接受启动请求（0x%x）。";
 "switch.error.restart" = "无法请求系统重启（%d）。";
 "login.errorTitle" = "无法更改登录时打开";
-"about.profile.device" = "当前配置：%@（%@ 提供）";
-"about.profile.generic" = "通用 Mac 默认配置";
+"about.profile.device" = "设备配置：%@";
+"about.profile.generic" = "设备配置：通用 Mac 默认配置";

@@ -205,6 +205,11 @@ static void *kAppearanceKVOContext = &kAppearanceKVOContext;
 // Draws the panel into a PNG and quits: no status item, network, permission prompt or login item.
 - (void)runSnapshot:(NSString *)path {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *appearance = [defaults stringForKey:@"SnapshotAppearance"];
+    if (appearance) {
+        NSApp.appearance = [NSAppearance appearanceNamed:[appearance isEqualToString:@"dark"] ? NSAppearanceNameDarkAqua
+                                                                                            : NSAppearanceNameAqua];
+    }
     (void)_popoverController.view;
     _popoverController.expanded = [defaults boolForKey:@"SnapshotExpanded"];
     _popoverController.customizeMode = [defaults boolForKey:@"SnapshotCustomize"];
@@ -213,31 +218,9 @@ static void *kAppearanceKVOContext = &kAppearanceKVOContext;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
         [self sampleAllForPanel];
         [self refreshPopoverBootSwitch];
-        NSView *view = self->_popoverController.view;
-        NSRect bounds = view.bounds;
-        NSBitmapImageRep *panel = [view bitmapImageRepForCachingDisplayInRect:bounds];
-        [view cacheDisplayInRect:bounds toBitmapImageRep:panel];
-        NSBitmapImageRep *out = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
-                                                                        pixelsWide:panel.pixelsWide
-                                                                        pixelsHigh:panel.pixelsHigh
-                                                                     bitsPerSample:8
-                                                                   samplesPerPixel:4
-                                                                          hasAlpha:YES
-                                                                          isPlanar:NO
-                                                                    colorSpaceName:NSDeviceRGBColorSpace
-                                                                       bytesPerRow:0
-                                                                      bitsPerPixel:0];
-        out.size = bounds.size;
-        [NSGraphicsContext saveGraphicsState];
-        NSGraphicsContext.currentContext = [NSGraphicsContext graphicsContextWithBitmapImageRep:out];
-        [NSApp.effectiveAppearance performAsCurrentDrawingAppearance:^{
-            [[NSColor windowBackgroundColor] setFill];
-            NSRectFill(bounds);
-        }];
-        [panel drawInRect:bounds];
-        [NSGraphicsContext restoreGraphicsState];
-        NSData *png = [out representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
-        if (![png writeToFile:path atomically:YES]) fprintf(stderr, "ErhaiStatus: cannot write %s\n", path.UTF8String);
+        if (![[self->_popoverController snapshotPNG] writeToFile:path atomically:YES]) {
+            fprintf(stderr, "ErhaiStatus: cannot write %s\n", path.UTF8String);
+        }
         [NSApp terminate:nil];
     });
 }
@@ -862,34 +845,23 @@ static void *kAppearanceKVOContext = &kAppearanceKVOContext;
     };
 
     NSDictionary *info = [NSBundle mainBundle].infoDictionary;
-    text([NSString stringWithFormat:@"%@\n%@\n", [NSString stringWithFormat:L(@"about.author"), info[@"ErhaiStatusAuthor"]],
+    text([NSString stringWithFormat:@"%@ · %@\n", [NSString stringWithFormat:L(@"about.author"), info[@"ErhaiStatusAuthor"]],
           L(@"about.license")]);
-    text(L(@"about.project"));
     link([_toolURL.host stringByAppendingString:_toolURL.path], _toolURL);
     text(@"\n\n");
-
-    text([L(@"about.profile") stringByAppendingString:@"\n"]);
     if (!_profile.path) {
         text(L(@"about.profile.generic"));
     } else {
-        NSString *name = _profile.platformName ?: _profile.path;
-        text([[NSString stringWithFormat:L(@"about.profile.device"), _metrics.machineName, name] stringByAppendingString:@"\n"]);
-        if (_profile.platformVersion) {
-            text([[NSString stringWithFormat:@"%@ %@", name,
-                   ErhaiVersionLabel(_profile.platformVersion, _profile.platformCommit)] stringByAppendingString:@"\n"]);
-        }
-        if (_profile.platformAuthor) {
-            text([[NSString stringWithFormat:L(@"about.author"), _profile.platformAuthor] stringByAppendingString:@"\n"]);
-        }
+        text([[NSString stringWithFormat:L(@"about.profile.device"), _metrics.machineName] stringByAppendingString:@"\n"]);
+        NSString *name = _profile.platformName ?: _profile.path.lastPathComponent;
+        text([(_profile.platformVersion ? [NSString stringWithFormat:@"%@ %@", name,
+                                           ErhaiVersionLabel(_profile.platformVersion, _profile.platformCommit)]
+                                        : name) stringByAppendingString:@"\n"]);
         if (_profile.platformURL) {
-            text(L(@"about.project"));
             link([_profile.platformURL.host stringByAppendingString:_profile.platformURL.path], _profile.platformURL);
-            text(@"\n");
         }
-        if (_profile.noticesURL) {
-            text(L(@"about.notices"));
-            link(L(@"about.noticesLink"), _profile.noticesURL);
-        }
+        if (_profile.platformURL && _profile.noticesURL) text(@" · ");
+        if (_profile.noticesURL) link(L(@"about.noticesLink"), _profile.noticesURL);
     }
 
     NSMutableDictionary<NSAboutPanelOptionKey, id> *opts = [NSMutableDictionary dictionary];
