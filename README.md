@@ -7,10 +7,10 @@ ErhaiStatus 是一个 macOS 菜单栏工具：在菜单栏显示 CPU、内存、
 
 <p>
   <img src="docs/images/oneplus.zh-Hans.png" width="360" alt="ErhaiStatus 在一加平板 2 Pro 上，使用设备配置">
-  <img src="docs/images/mac.zh-Hans.png" width="360" alt="ErhaiStatus 在 MacBook Pro 上，不用设备配置">
+  <img src="docs/images/mac.zh-Hans.png" width="360" alt="ErhaiStatus 在普通 Mac 上，不用设备配置">
 </p>
 
-左图是一加平板 2 Pro 使用[设备配置](docs/PROFILE.md)时的面板，右图是普通 Mac 的面板。
+左图是一加平板 2 Pro 使用[设备配置](docs/PROFILE.md)时的面板，右图是普通 Mac 的面板。两张图都是示例数据。
 
 ## 功能
 

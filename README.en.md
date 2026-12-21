@@ -7,10 +7,10 @@ ErhaiStatus is a macOS menu bar utility: it shows live CPU, memory, network and 
 
 <p>
   <img src="docs/images/oneplus.en.png" width="360" alt="ErhaiStatus on a OnePlus Pad 2 Pro with its device profile">
-  <img src="docs/images/mac.en.png" width="360" alt="ErhaiStatus on a MacBook Pro without a device profile">
+  <img src="docs/images/mac.en.png" width="360" alt="ErhaiStatus on a Mac without a device profile">
 </p>
 
-On the left, the panel of a OnePlus Pad 2 Pro with its [device profile](docs/PROFILE.en.md); on the right, the panel of a Mac.
+On the left, the panel of a OnePlus Pad 2 Pro with its [device profile](docs/PROFILE.en.md); on the right, the panel of a Mac. Both show sample data.
 
 ## Features
 
