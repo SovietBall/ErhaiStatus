@@ -22,7 +22,7 @@ IDENTIFIER = 'org.erhai.status'
 AUTHOR = 'yzddmr6'
 REPOSITORY = 'yzddmr6/ErhaiStatus'
 MIN_MACOS = '14.0'
-LANGUAGES = ('en', 'zh-Hans')
+LANGUAGES = ('en', 'zh-Hans', 'zh-Hant')
 SOURCES = ('Registry', 'Prefs', 'Profile', 'SystemMetrics', 'Controls', 'BootSwitch', 'UpdateChecker', 'MenuBarRenderer',
            'StatusPopoverView', 'main')
 FRAMEWORKS = ('AppKit', 'Foundation', 'CoreFoundation', 'CoreGraphics', 'QuartzCore', 'CoreServices',

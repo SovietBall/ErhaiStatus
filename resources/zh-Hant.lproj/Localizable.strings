@@ -1,0 +1,159 @@
+/* SPDX-License-Identifier: BSD-2-Clause-Patent */
+"header.more.tip" = "更多選項";
+"panel.empty.hint" = "已隱藏全部模組，點擊右上角滑桿開啟";
+"panel.expand.more" = "展開全部參數";
+"panel.expand.less" = "收合詳細參數";
+
+"panel.cpu.title" = "處理器";
+"panel.cpu.userSys" = "使用者 %d%% · 系統 %d%%";
+"panel.cpu.kv.load" = "負載";
+"panel.cpu.kv.split" = "比例";
+
+"panel.mem.title" = "記憶體";
+"panel.mem.kv.app" = "App 記憶體";
+"panel.mem.kv.wired" = "系統核心記憶體";
+"panel.mem.kv.comp" = "已壓縮記憶體";
+"mem.pressure.normal" = "正常";
+"mem.pressure.warn" = "警告";
+"mem.pressure.critical" = "嚴重";
+
+"panel.net.wifi" = "Wi-Fi";
+"panel.net.usb" = "USB";
+"panel.net.cellular" = "行動網路";
+"panel.net.offline" = "離線";
+"panel.net.session" = "累計 ↓ %@ · ↑ %@";
+"panel.net.kv.iface" = "介面";
+"panel.net.kv.packets" = "封包";
+"panel.net.packets.val" = "收 %@ · 發 %@ · 錯 %@";
+
+"panel.power.charging" = "充電中 · %d%%";
+"panel.power.full" = "已充飽 · %d%%";
+"panel.power.external" = "外部供電 · %d%%";
+"panel.power.battery" = "電池供電 · %d%%";
+"panel.power.unavailable" = "電源不可用";
+"panel.power.fastTag" = "快充";
+"panel.power.usbTag" = "USB";
+"panel.power.drawBadge" = "功耗 %@";
+"panel.power.externalSub" = "外部電源供電";
+"panel.power.chargingSub" = "正在充電";
+"panel.power.batterySub" = "電池放電中";
+"panel.power.kv.input" = "輸入";
+"panel.power.kv.cell" = "電芯取樣";
+"panel.power.kv.thermal" = "溫控";
+
+"panel.hw.title" = "硬體與系統";
+
+"power.timeToFullMin" = "約 %u 分鐘後充飽";
+"power.timeToFullHr" = "約 %u 小時 %u 分鐘後充飽";
+"power.timeToFullHrExact" = "約 %u 小時後充飽";
+"power.timeToEmptyMin" = "剩餘約 %u 分鐘";
+"power.timeToEmptyHr" = "剩餘約 %u 小時 %u 分鐘";
+"power.timeToEmptyHrExact" = "剩餘約 %u 小時";
+
+"panel.thermal.withTemp" = "溫控%@ · 電池 %@";
+"panel.thermal.only" = "溫控%@";
+"thermal.nominal" = "正常";
+"thermal.fair" = "偏高";
+"thermal.serious" = "嚴重";
+"thermal.critical" = "過熱";
+
+"panel.switch.pending" = "下次啟動：%@";
+"panel.switch.cancel" = "取消";
+
+"switch.confirmTitle" = "要重新啟動到 %@ 嗎？";
+"switch.confirmBody" = "系統將正常重新啟動；有未儲存工作的 App 會提示你儲存。";
+"switch.confirmButton" = "重新啟動";
+"switch.cancelButton" = "取消";
+"switch.errorTitle" = "無法切換系統";
+
+"cust.bar.section" = "選單列顯示";
+"cust.bar.cpu" = "CPU 使用率";
+"cust.bar.memory" = "記憶體使用率";
+"cust.bar.network" = "即時網速";
+"cust.bar.power" = "充電功率";
+"cust.bar.powerBattery" = "電池時顯示功耗";
+"cust.bar.netStyle" = "網速樣式";
+"cust.bar.netSingle" = "單行圖示";
+"cust.bar.netDual" = "上下行雙排";
+
+"cust.panel.section" = "詳細面板模組";
+"cust.panel.compute" = "CPU 與記憶體";
+"cust.panel.network" = "即時網速";
+"cust.panel.power" = "電源與溫控";
+"cust.panel.switch" = "多系統切換";
+"cust.panel.expandDefault" = "預設展開全部參數";
+
+"cust.refresh.section" = "重新整理間隔";
+"cust.reset" = "恢復預設值";
+"cust.done" = "完成";
+
+"update.check" = "檢查更新";
+"update.checking" = "正在檢查更新…";
+"update.upToDate" = "已是最新";
+"update.available" = "有新版本 %@…";
+"update.failed" = "檢查更新失敗 — 重試";
+
+"changelog.title" = "%@ 更新紀錄";
+"changelog.loading" = "正在載入更新紀錄…";
+"changelog.emptyBody" = "此版本未提供更新說明。";
+"changelog.fetchFailed" = "無法連線至 GitHub Releases，請檢查網路後重試。";
+"changelog.notFoundForVersion" = "找不到 %@ 版本的發布紀錄。";
+"changelog.upgradeGuide" = "升級說明…";
+"changelog.releasesPage" = "發布頁面…";
+
+"about.menu" = "關於 %@";
+"about.author" = "作者：%@";
+"about.license" = "BSD-2-Clause-Patent";
+
+"app.quit" = "結束";
+
+"control.keepAwake" = "保持喚醒";
+"control.reverseMouse" = "滑鼠反向";
+"control.reverseTrackpad" = "觸控板反向";
+"panel.cpu.cluster" = "叢集 %u";
+"panel.cpu.cores" = "%u 核";
+"cluster.Super" = "超大核";
+"cluster.Performance" = "效能核";
+"cluster.Efficiency" = "節能核";
+"panel.net.ethernet" = "乙太網路";
+"panel.power.externalOnly" = "外部供電";
+"panel.power.systemBadge" = "整機 %@";
+"panel.switch.restartTo" = "重啟到 %@";
+"cust.controls.section" = "快捷開關";
+"cust.controls.panel" = "面板";
+"cust.controls.bar" = "選單列";
+"cust.launchAtLogin" = "登入時開啟";
+"version.dev" = "開發版";
+"version.devCommit" = "開發版 · %@";
+"changelog.toolHint" = "更新：從發布頁面下載新版本。";
+"changelog.platformHint" = "更新：依升級說明操作。";
+"about.noticesLink" = "第三方聲明";
+
+"update.to" = "更新到 v%@";
+
+"menu.customize" = "自訂…";
+"menu.changelog" = "更新紀錄";
+"panel.power.kv.battery" = "電池";
+"panel.power.val.health" = "健康度 %@";
+"panel.power.val.cycles" = "循環 %u 次";
+"panel.net.title" = "網路";
+
+"panel.mem.kv.swap" = "交換空間";
+"panel.power.kv.power" = "功率";
+"panel.power.val.batt" = "電芯 %@";
+"panel.power.val.sys" = "整機 %@";
+"panel.power.val.limit" = "限幅 %@";
+"panel.power.val.body" = "機身 %@";
+"panel.hw.kv.gpu" = "GPU";
+"panel.hw.kv.display" = "螢幕";
+"panel.hw.kv.storage" = "儲存空間";
+"panel.hw.kv.uptime" = "運作時間";
+"panel.hw.kv.system" = "系統";
+"panel.hw.val.brightness" = "亮度 %@";
+"cust.refresh.seconds" = "%g 秒";
+"switch.error.unavailable" = "找不到切換系統所需的 %@ 服務。";
+"switch.error.rejected" = "裝置沒有接受啟動請求（0x%x）。";
+"switch.error.restart" = "無法請求系統重新啟動（%d）。";
+"login.errorTitle" = "無法更改登入時開啟設定";
+"about.profile.device" = "裝置設定：%@";
+"about.profile.generic" = "裝置設定：通用 Mac 預設設定";

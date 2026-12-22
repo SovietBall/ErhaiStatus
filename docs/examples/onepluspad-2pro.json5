@@ -10,12 +10,12 @@
     // The installed release's VERSION and NOTICE.
     directory: "/Library/Application Support/onepluspad-2pro-macos",
     // In the repository.
-    upgrade: { en: "docs/INSTALL.en.md#upgrade", "zh-Hans": "docs/INSTALL.md#升级" },
+    upgrade: { en: "docs/INSTALL.en.md#upgrade", "zh-Hans": "docs/INSTALL.md#升级", "zh-Hant": "docs/INSTALL.md#升级" },
     // The image's LaunchAgent starts the app and upgrades replace it.
     manages_app: true,
   },
   hardware: {
-    cluster_names: { en: ["2P Prime", "6E Perf"], "zh-Hans": ["2P 超大", "6E 性能"] },
+    cluster_names: { en: ["2P Prime", "6E Perf"], "zh-Hans": ["2P 超大", "6E 性能"], "zh-Hant": ["2P 超大", "6E 效能"] },
     // Sm8750Thermal publishes each CPU frequency domain's levels in kHz.
     cluster_freq: { iokit: "Sm8750Thermal", key: "cpu{i}-current-khz", scale: 0.001 },
     cluster_max_freq: { iokit: "Sm8750Thermal", key: "cpu{i}-max-khz", scale: 0.001 },
@@ -39,7 +39,7 @@
     {
       id: "auto-rotate",
       kind: "preference-toggle",
-      label: { en: "Auto-Rotate", "zh-Hans": "自动旋转" },
+      label: { en: "Auto-Rotate", "zh-Hans": "自动旋转", "zh-Hant": "自動旋轉" },
       symbol: "rotate.right",
       // sm8750-rotated reads Locked from its domain again on this notification.
       domain: "org.erhai.sm8750-rotated",
@@ -59,7 +59,7 @@
       { id: "fastboot", label: "Fastboot", symbol: "wrench.and.screwdriver" },
       // Requests boot-switch can make; named when pending.
       { id: "macos", label: "macOS", button: false },
-      { id: "menu", label: { en: "Boot Menu", "zh-Hans": "启动菜单" }, button: false },
+      { id: "menu", label: { en: "Boot Menu", "zh-Hans": "启动菜单", "zh-Hant": "啟動選單" }, button: false },
     ],
   },
   default_prefs: {},

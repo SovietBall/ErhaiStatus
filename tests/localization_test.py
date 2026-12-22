@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-2-Clause-Patent
-"""Check that both languages have the same keys and every key the sources name, however they pass it."""
+"""Check that all languages have the same keys and every key the sources name, however they pass it."""
 from pathlib import Path
 import re
 import unittest
@@ -16,14 +16,18 @@ def table(locale):
 
 class LocalizationTest(unittest.TestCase):
     def test_keys(self):
-        tables = {locale: table(locale) for locale in ('en', 'zh-Hans')}
+        locales = ('en', 'zh-Hans', 'zh-Hant')
+        tables = {locale: table(locale) for locale in locales}
         for locale, (entries, translations) in tables.items():
             with self.subTest(locale=locale):
                 self.assertEqual(len(entries), len(translations), 'duplicate localization key')
-        en, zh = (tables[locale][1] for locale in ('en', 'zh-Hans'))
-        self.assertEqual(en.keys(), zh.keys())
-        for key in en:
-            self.assertEqual(re.findall(r'%[a-z@]', en[key]), re.findall(r'%[a-z@]', zh[key]), key)
+        en = tables['en'][1]
+        for locale in locales[1:]:
+            with self.subTest(locale=locale):
+                other = tables[locale][1]
+                self.assertEqual(en.keys(), other.keys())
+                for key in en:
+                    self.assertEqual(re.findall(r'%[a-z@]', en[key]), re.findall(r'%[a-z@]', other[key]), key)
 
         # Any string literal shaped like a key in one of the tables' namespaces names a key.
         namespaces = {key.split('.')[0] for key in en}
